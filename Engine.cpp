@@ -1,4 +1,3 @@
-#pragma once
 #include "Engine.h"
 #include "Battle.h"
 
