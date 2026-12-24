@@ -1,4 +1,5 @@
 #include <iostream>
+#include <conio.h>
 
 using namespace std;
 
@@ -24,17 +25,40 @@ int main(int argc, char* argv[])
 		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 	};
 
+	char MapData[10] = { ' ', '#', };
 
-	//다중 반복문
-	for (int Y = 0; Y < MAX_Y_SIZE; ++Y)
+	bool bRunning = true;
+
+	int PlayerX = 1;
+	int PlayerY = 1;
+
+	while (bRunning)
 	{
-		for (int X = 0; X < MAX_X_SIZE; ++X)
+		//Input
+		int Key;
+		Key = _getch();
+
+		//Tick
+
+
+		//Render
+		system("cls");
+		for (int Y = 0; Y < MAX_Y_SIZE; ++Y)
 		{
-			cout << Map[Y][X] << ", ";
+			for (int X = 0; X < MAX_X_SIZE; ++X)
+			{
+				if (PlayerX == X && PlayerY == Y)
+				{
+					cout << "P" << " ";
+				}
+				else
+				{
+					cout << MapData[Map[Y][X]] << " ";
+				}
+			}
+			cout << endl;
 		}
-		cout << endl;
 	}
-	cout << endl;
 
 
 	return 0;
