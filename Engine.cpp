@@ -7,6 +7,37 @@
 
 using namespace std;
 
+int Map[MAX_Y_SIZE][MAX_X_SIZE] =
+{
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+};
+
+char MapData[10] = { ' ', '#', };
+
+bool bRunning = true;
+
+FCharacterInfo PlayerInfo{ 1, 1, 'P', 30, 100, 10 };
+FCharacterInfo MonsterInfo{ 8, 8, 'M', 30, 50, 5 };
+
+int Key = 0;
+
+int MonterExcuteMoveTick = 15;
+int MonsterTickCount = 1;
+
+int NextPlayerX = 0;
+int NextPlayerY = 0;
+int NextMonsterX = 0;
+int NextMonsterY = 0;
+
 //Implementaion, Define
 void Input()
 {

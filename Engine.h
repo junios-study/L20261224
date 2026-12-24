@@ -3,24 +3,12 @@
 #define MAX_Y_SIZE		10
 #define MAX_X_SIZE		10
 
-int Map[MAX_Y_SIZE][MAX_X_SIZE] =
-{
-	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 1, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-};
+extern int Map[MAX_Y_SIZE][MAX_X_SIZE];
 
 //M
-char MapData[10] = { ' ', '#', };
+extern char MapData[10];
 
-bool bRunning = true;
+extern bool bRunning;
 
 //C++ compiler¶ó¼­ Áö¿øµÊ.
 struct FVector2D
@@ -39,25 +27,18 @@ typedef struct _CharacterInfo
 	int Defence;
 } FCharacterInfo;
 
-FCharacterInfo PlayerInfo{ 1, 1, 'P', 30, 100, 10 };
-FCharacterInfo MonsterInfo{ 8, 8, 'M', 30, 50, 5 };
+extern FCharacterInfo PlayerInfo;
+extern FCharacterInfo MonsterInfo;
 
-int Key = 0;
+extern int Key;
 
-//int PlayerX = 1;
-//int PlayerY = 1;
-//char PlayerShape = 'P';
-//
-//int MonsterX = 8;
-//int MonsterY = 8;
-//char MonsterShape = 'M';
-int MonterExcuteMoveTick = 15;
-int MonsterTickCount = 1;
+extern int MonterExcuteMoveTick;
+extern int MonsterTickCount;
 
-int NextPlayerX = 0;
-int NextPlayerY = 0;
-int NextMonsterX = 0;
-int NextMonsterY = 0;
+extern int NextPlayerX;
+extern int NextPlayerY;
+extern int NextMonsterX;
+extern int NextMonsterY;
 
 
 //Declare
