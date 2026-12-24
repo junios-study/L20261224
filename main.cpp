@@ -3,29 +3,32 @@
 using namespace std;
 
 
-//int, char, bool, float
+#define MAX_Y_SIZE		10
+#define MAX_X_SIZE		10
+
 
 int main(int argc, char* argv[])
 {
-	int Inventory[10] = { 0, };
 
-	//숫자로 모양이던, 그림, 문자 맵핑(사상)
-	int Map[3][3] =
+	int Map[MAX_Y_SIZE][MAX_X_SIZE] =
 	{
-		{1, 2, 3},
-		{4, 5, 6},
-		{7, 8, 9}
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 	};
 
-	for (int i = 0; i < 10; ++i)
-	{
-		Inventory[i] = 1;
-	}
 
 	//다중 반복문
-	for (int Y = 0; Y < 3; ++Y)
+	for (int Y = 0; Y < MAX_Y_SIZE; ++Y)
 	{
-		for (int X = 0; X < 3; ++X)
+		for (int X = 0; X < MAX_X_SIZE; ++X)
 		{
 			cout << Map[Y][X] << ", ";
 		}
