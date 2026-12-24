@@ -44,6 +44,8 @@ int main(int argc, char* argv[])
 		int Key = 0;
 		int NextPlayerX = PlayerX;
 		int NextPlayerY = PlayerY;
+		int NextMonsterX = MonsterX;
+		int NextMonsterY = MonsterY;
 
 		if (_kbhit())
 		{
@@ -73,11 +75,36 @@ int main(int argc, char* argv[])
 			bRunning = false;
 		}
 
+		int Direction = rand() % 4; // 0 ~ 3
+
+		if (Direction == 0)
+		{
+			NextMonsterY--;
+		}
+		else if (Direction == 1)
+		{
+			NextMonsterY++;
+		}
+		else if (Direction == 2)
+		{
+			NextMonsterX--;
+		}
+		else if (Direction == 3)
+		{
+			NextMonsterX++;
+		}
+
 		//Predict
 		if (0 == Map[NextPlayerY][NextPlayerX])
 		{
 			PlayerX = NextPlayerX;
 			PlayerY = NextPlayerY;
+		}
+
+		if (0 == Map[NextMonsterY][NextMonsterX])
+		{
+			MonsterX = NextMonsterX;
+			MonsterY = NextMonsterY;
 		}
 		
 
