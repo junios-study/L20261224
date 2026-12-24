@@ -106,6 +106,14 @@ int main(int argc, char* argv[])
 			MonsterX = NextMonsterX;
 			MonsterY = NextMonsterY;
 		}
+
+		//충돌 판정
+		if (MonsterX == PlayerX && MonsterY == PlayerY)
+		{
+			//Battle
+			//죽던가?
+			bRunning = false;
+		}
 		
 
 		//Render
