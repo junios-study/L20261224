@@ -36,11 +36,13 @@ struct FVector2D
 typedef struct _CharacterInfo
 {
 	FVector2D Location;
-	int Shape;
+	char Shape;
 } FCharacterInfo;
 
 FCharacterInfo PlayerInfo { 1, 1, 'P' };
 FCharacterInfo MonsterInfo { 8, 8, 'M' };
+
+int Key = 0;
 
 //int PlayerX = 1;
 //int PlayerY = 1;
@@ -52,10 +54,10 @@ FCharacterInfo MonsterInfo { 8, 8, 'M' };
 int MonterExcuteMoveTick = 15;
 int MonsterTickCount = 1;
 
-int NextPlayerX = PlayerInfo.Location.X;
-int NextPlayerY = PlayerInfo.Location.Y;
-int NextMonsterX = MonsterInfo.Location.X;
-int NextMonsterY = MonsterInfo.Location.Y;
+int NextPlayerX = 0;
+int NextPlayerY = 0;
+int NextMonsterX = 0;
+int NextMonsterY = 0;
 
 //Declare
 void Input();
@@ -79,34 +81,13 @@ int main(int argc, char* argv[])
 //Implementaion, Define
 void Input()
 {
-	int Key = 0;
+	Key = 0;
 
 	if (_kbhit())
 	{
 		Key = _getch();
 		//Tick
 		Key = tolower(Key);
-	}
-
-	if (Key == 'w')
-	{
-		NextPlayerY--;
-	}
-	if (Key == 's')
-	{
-		NextPlayerY++;
-	}
-	if (Key == 'a')
-	{
-		NextPlayerX--;
-	}
-	if (Key == 'd')
-	{
-		NextPlayerX++;
-	}
-	if (Key == 27) //esc
-	{
-		bRunning = false;
 	}
 }
 
@@ -135,10 +116,39 @@ void Render()
 		}
 		cout << endl;
 	}
+
+	cout << MonsterInfo.Location.X << ", "
+		<< MonsterInfo.Location.Y << endl;
 }
 
 void Tick()
 {
+	NextPlayerX = PlayerInfo.Location.X;
+	NextPlayerY = PlayerInfo.Location.Y;
+	NextMonsterX = MonsterInfo.Location.X;
+	NextMonsterY = MonsterInfo.Location.Y;
+
+	if (Key == 'w')
+	{
+		NextPlayerY--;
+	}
+	if (Key == 's')
+	{
+		NextPlayerY++;
+	}
+	if (Key == 'a')
+	{
+		NextPlayerX--;
+	}
+	if (Key == 'd')
+	{
+		NextPlayerX++;
+	}
+	if (Key == 27) //esc
+	{
+		bRunning = false;
+	}
+
 	if (MonsterTickCount % MonterExcuteMoveTick == 0)
 	{
 		MonsterTickCount = 0;
