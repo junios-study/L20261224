@@ -65,4 +65,3 @@ void Input();
 void Render();
 void Tick();
 
-bool Battle();

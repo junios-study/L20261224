@@ -1,5 +1,11 @@
 #pragma once
 #include "Engine.h"
+#include "Battle.h"
+
+#include <iostream>
+#include <conio.h>
+
+using namespace std;
 
 //Implementaion, Define
 void Input()

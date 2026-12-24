@@ -1,16 +1,18 @@
 #pragma once
 
+#include <iostream>
+#include <conio.h>
 
+#include "Engine.h"
+#include "Battle.h"
 
-
-
+using namespace std;
 
 void Respawn()
 {
 	MonsterInfo.Location.X = rand() % 8 + 1;
 	MonsterInfo.Location.Y = rand() % 8 + 1;
 	MonsterInfo.HP = 50;
-
 }
 
 
