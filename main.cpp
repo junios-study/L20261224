@@ -26,7 +26,7 @@ char MapData[10] = { ' ', '#', };
 bool bRunning = true;
 
 //C++ compiler라서 지원됨.
-struct FVector2D 
+struct FVector2D
 {
 	int X;
 	int Y;
@@ -37,10 +37,13 @@ typedef struct _CharacterInfo
 {
 	FVector2D Location;
 	char Shape;
+	int Attack;
+	int HP;
+	int Defence;
 } FCharacterInfo;
 
-FCharacterInfo PlayerInfo { 1, 1, 'P' };
-FCharacterInfo MonsterInfo { 8, 8, 'M' };
+FCharacterInfo PlayerInfo{ 1, 1, 'P', 30, 100, 10 };
+FCharacterInfo MonsterInfo{ 8, 8, 'M', 30, 50, 5 };
 
 int Key = 0;
 
@@ -59,10 +62,13 @@ int NextPlayerY = 0;
 int NextMonsterX = 0;
 int NextMonsterY = 0;
 
+
 //Declare
 void Input();
 void Render();
 void Tick();
+
+bool Battle();
 
 
 int main(int argc, char* argv[])
@@ -189,10 +195,28 @@ void Tick()
 	if (MonsterInfo.Location.X == PlayerInfo.Location.X &&
 		MonsterInfo.Location.Y == PlayerInfo.Location.Y)
 	{
-		//Battle
+		if (Battle())
+		{
+			//Respawn
+		}
+		else
+		{
+			bRunning = false;
+		}
 		//죽던가?
-		bRunning = false;
+		//bRunning = false;
 	}
 
 	MonsterTickCount++;
+}
+
+bool Battle()
+{
+	//어제 했던 전투 구현
+	while (PlayerInfo.HP > 0 && MonsterInfo.HP > 0)
+	{
+
+	}
+
+	return false;
 }
