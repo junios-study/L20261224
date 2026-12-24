@@ -25,43 +25,61 @@ int main(int argc, char* argv[])
 		{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 	};
 
+	//M
 	char MapData[10] = { ' ', '#', };
 
 	bool bRunning = true;
 
 	int PlayerX = 1;
 	int PlayerY = 1;
+	char PlayerShape = 'P';
+
+	int MonsterX = 8;
+	int MonsterY = 8;
+	char MonsterShape = 'M';
 
 	while (bRunning)
 	{
 		//Input
-		int Key;
-		Key = _getch();
+		int Key = 0;
+		int NextPlayerX = PlayerX;
+		int NextPlayerY = PlayerY;
 
-		//Tick
-		Key = tolower(Key);
+		if (_kbhit())
+		{
+			Key = _getch();
+			//Tick
+			Key = tolower(Key);
+		}
+
 		if (Key == 'w')
 		{
-			PlayerY--;
+			NextPlayerY--;
 		}
 		if (Key == 's')
 		{
-			PlayerY++;
+			NextPlayerY++;
 		}
 		if (Key == 'a')
 		{
-			PlayerX--;
+			NextPlayerX--;
 		}
 		if (Key == 'd')
 		{
-			PlayerX++;
+			NextPlayerX++;
 		}
 		if (Key == 27) //esc
 		{
 			bRunning = false;
 		}
 
-
+		//Predict
+		if (0 == Map[NextPlayerY][NextPlayerX])
+		{
+			PlayerX = NextPlayerX;
+			PlayerY = NextPlayerY;
+		}
+		
 
 		//Render
 		system("cls");
@@ -71,7 +89,11 @@ int main(int argc, char* argv[])
 			{
 				if (PlayerX == X && PlayerY == Y)
 				{
-					cout << "P" << " ";
+					cout << PlayerShape << " ";
+				}
+				else if (MonsterX == X && MonsterY == Y)
+				{
+					cout << MonsterShape << " ";
 				}
 				else
 				{
