@@ -212,11 +212,70 @@ void Tick()
 
 bool Battle()
 {
+	int Type = 0;
+
 	//어제 했던 전투 구현
 	while (PlayerInfo.HP > 0 && MonsterInfo.HP > 0)
 	{
+		//Render
+		system("cls");
+		cout << "Player HP :" << PlayerInfo.HP << endl;
+		cout << "Monster HP : " << MonsterInfo.HP << endl;
+		cout << "1 : 공격, 2 : 방어 ?" << endl;
 
+		float AddtiveEffect = 0.0f;
+		//Input
+		Type = _getch();
+
+		if (Type == '1')
+		{
+
+		}
+		else if (Type == '2')
+		{
+			AddtiveEffect = 0.3f;
+		}
+		else
+		{
+			continue;
+		}
+
+		float PlayerPecent = (float)(rand() % 100 + 1) / 100.0f;
+		float MonsterPecent = (float)(rand() % 100 + 1) / 100.0f;
+
+		//Tick
+		float RealPercent = (1.0f - AddtiveEffect);
+		float MonsterDamage = (PlayerInfo.Attack * PlayerPecent) * RealPercent;
+		float PlayerDamage = (MonsterInfo.Attack * MonsterPecent) * RealPercent;
+
+		MonsterInfo.HP -= (int)PlayerDamage;
+		PlayerInfo.HP -= (int)MonsterDamage;
+
+
+		PlayerInfo.HP = PlayerInfo.HP < 0 ? 0 : PlayerInfo.HP;
+		MonsterInfo.HP = MonsterInfo.HP < 0 ? 0 : MonsterInfo.HP;
 	}
+
+	if (PlayerInfo.HP == 0 && MonsterInfo.HP == 0)
+	{
+		cout << "You die." << endl;
+		_getch();
+		return false;
+	}
+	else if (MonsterInfo.HP == 0)
+	{
+		cout << "Victory" << endl;
+		_getch();
+		return true;
+	}
+	else //PlayerHP = 0;
+	{
+		cout << "You die." << endl;
+		_getch();
+		return false;
+	}
+
+
 
 	return false;
 }
