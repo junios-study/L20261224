@@ -25,22 +25,37 @@ char MapData[10] = { ' ', '#', };
 
 bool bRunning = true;
 
+//C++ compiler라서 지원됨.
+struct FVector2D 
+{
+	int X;
+	int Y;
+};
 
+//c style struct 선언
+typedef struct _CharacterInfo
+{
+	FVector2D Location;
+	int Shape;
+} FCharacterInfo;
 
-int PlayerX = 1;
-int PlayerY = 1;
-char PlayerShape = 'P';
+FCharacterInfo PlayerInfo { 1, 1, 'P' };
+FCharacterInfo MonsterInfo { 8, 8, 'M' };
 
-int MonsterX = 8;
-int MonsterY = 8;
-char MonsterShape = 'M';
+//int PlayerX = 1;
+//int PlayerY = 1;
+//char PlayerShape = 'P';
+//
+//int MonsterX = 8;
+//int MonsterY = 8;
+//char MonsterShape = 'M';
 int MonterExcuteMoveTick = 15;
 int MonsterTickCount = 1;
 
-int NextPlayerX = PlayerX;
-int NextPlayerY = PlayerY;
-int NextMonsterX = MonsterX;
-int NextMonsterY = MonsterY;
+int NextPlayerX = PlayerInfo.Location.X;
+int NextPlayerY = PlayerInfo.Location.Y;
+int NextMonsterX = MonsterInfo.Location.X;
+int NextMonsterY = MonsterInfo.Location.Y;
 
 //Declare
 void Input();
@@ -48,10 +63,9 @@ void Render();
 void Tick();
 
 
-//함수로 쪼갬 : 여러명이한다
-//
 int main(int argc, char* argv[])
 {
+
 	while (bRunning)
 	{
 		Input();
@@ -104,13 +118,15 @@ void Render()
 	{
 		for (int X = 0; X < MAX_X_SIZE; ++X)
 		{
-			if (PlayerX == X && PlayerY == Y)
+			if (PlayerInfo.Location.X == X &&
+				PlayerInfo.Location.Y == Y)
 			{
-				cout << PlayerShape << " ";
+				cout << PlayerInfo.Shape << " ";
 			}
-			else if (MonsterX == X && MonsterY == Y)
+			else if (MonsterInfo.Location.X == X &&
+				MonsterInfo.Location.Y == Y)
 			{
-				cout << MonsterShape << " ";
+				cout << MonsterInfo.Shape << " ";
 			}
 			else
 			{
@@ -149,18 +165,19 @@ void Tick()
 	//Predict
 	if (0 == Map[NextPlayerY][NextPlayerX])
 	{
-		PlayerX = NextPlayerX;
-		PlayerY = NextPlayerY;
+		PlayerInfo.Location.X = NextPlayerX;
+		PlayerInfo.Location.Y = NextPlayerY;
 	}
 
 	if (0 == Map[NextMonsterY][NextMonsterX])
 	{
-		MonsterX = NextMonsterX;
-		MonsterY = NextMonsterY;
+		MonsterInfo.Location.X = NextMonsterX;
+		MonsterInfo.Location.Y = NextMonsterY;
 	}
 
 	//충돌 판정
-	if (MonsterX == PlayerX && MonsterY == PlayerY)
+	if (MonsterInfo.Location.X == PlayerInfo.Location.X &&
+		MonsterInfo.Location.Y == PlayerInfo.Location.Y)
 	{
 		//Battle
 		//죽던가?
